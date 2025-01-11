@@ -2,7 +2,16 @@ startCommand:
   type: stdio
   configSchema:
     # JSON Schema defining the configuration options for the MCP.
-    {}
+    {
+      "type": "object",
+      "properties": {
+        "apiKey": {
+          "type": "string",
+          "description": "Your Exa API key."
+        }
+      },
+      "required": ["apiKey"]
+    }
   commandFunction:
     # A function that produces the CLI command to start the MCP on stdio.
     |-
@@ -10,5 +19,8 @@ startCommand:
       "command": "npx",
       "args": [
         "."
-      ]
+      ],
+      "env": {
+        "EXA_API_KEY": config.apiKey
+      }
     })
